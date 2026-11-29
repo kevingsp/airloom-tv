@@ -1,0 +1,86 @@
+/* Airloom Design Tokens
+ * Restrained living-room visual language:
+ * matte warm charcoal planes, warm ivory typography, muted amber reserved for focus, now, and primary action.
+ * Strict 4px spacing scale; all body and secondary text clears 4.5:1 contrast.
+ */
+
+:root {
+  /* Charcoal surface elevation (dark raises lighter) */
+  --surface-canvas: #111110;
+  --surface-guide: #161614;
+  --surface-airing: #1c1c19;
+  --surface-raised: #22211e;
+  --surface-focus: #292722;
+  --surface-scrim: rgba(10, 10, 9, 0.86);
+
+  /* Warm ivory & stone ink scale (all >= 4.5:1 on --surface-guide) */
+  --text-ivory: #f4efe6;
+  --text-primary: #eae4d8;
+  --text-secondary: #b7b0a3;
+  --text-muted: #938c7f;
+
+  /* Translucent neutral hairlines & interactive fills */
+  --line-subtle: rgba(244, 239, 230, 0.08);
+  --line-medium: rgba(244, 239, 230, 0.16);
+  --line-control: rgba(244, 239, 230, 0.34);
+  --fill-hover: rgba(244, 239, 230, 0.06);
+  --fill-active: rgba(244, 239, 230, 0.1);
+
+  /* Single restrained accent: muted amber (focus, now line, primary action) */
+  --accent: #c99951;
+  --accent-bright: #d9aa61;
+  --accent-ink: #12110e;
+  --accent-tint: rgba(201, 153, 81, 0.14);
+  --accent-line: rgba(201, 153, 81, 0.42);
+
+  /* Semantic error only */
+  --danger-text: #e39280;
+  --danger-tint: rgba(227, 146, 128, 0.14);
+  --danger-line: rgba(227, 146, 128, 0.38);
+
+  /* Typography */
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* 4px spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Radii (concentric scale) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Optical adjustments */
+  --play-nudge: 1px;
+
+  /* Living-room geometry */
+  --channel-col-width: 240px;
+  --row-height: 80px;
+  --header-height: 64px;
+  --gutter-x: 32px;
+
+  /* High-visibility 10-foot focus ring */
+  --focus-outline: 2px solid var(--accent-bright);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --channel-col-width: 208px;
+    --gutter-x: 20px;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --channel-col-width: 272px;
+    --row-height: 88px;
+    --gutter-x: 48px;
+  }
+}

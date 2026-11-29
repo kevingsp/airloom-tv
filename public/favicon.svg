@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <rect width="36" height="36" rx="9" fill="#161614"/>
+  <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="8.25" stroke="#F3EDE2" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Three interwoven broadcast lines -->
+  <!-- Lower ivory strand -->
+  <path d="M6 23.5C10.5 23.5 13 12.5 18 12.5C23 12.5 25.5 23.5 30 23.5" stroke="#F3EDE2" stroke-opacity="0.88" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Mask gaps for over-under weave -->
+  <path d="M12.4 18C14.2 15.8 16 14.8 18 14.8" stroke="#161614" stroke-width="5" stroke-linecap="round"/>
+  <!-- Upper ivory strand -->
+  <path d="M6 12.5C10.5 12.5 13 23.5 18 23.5C23 23.5 25.5 12.5 30 12.5" stroke="#F3EDE2" stroke-opacity="0.58" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Mask gap for central amber broadcast line -->
+  <path d="M14.5 18H21.5" stroke="#161614" stroke-width="4.6" stroke-linecap="round"/>
+  <!-- Central muted amber woven broadcast line -->
+  <path d="M5.5 18C9.8 18 12.6 15.2 18 18C23.4 20.8 26.2 18 30.5 18" stroke="#D4A359" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
