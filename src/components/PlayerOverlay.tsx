@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { formatProgramTimeMeta, getNowAndNext } from '../core/guideNavigation';
 import { mapKeyEventToRemoteAction } from '../core/remoteKeys';
 import type { Channel, PlaybackErrorInfo } from '../core/types';
@@ -431,6 +431,11 @@ export function PlayerOverlay({
               value={muted ? 0 : volume}
               aria-label="Volume"
               className="player-volume-slider"
+              style={
+                {
+                  '--slider-pct': `${Math.round((muted ? 0 : volume) * 100)}%`,
+                } as CSSProperties
+              }
               onChange={(e) => handleVolumeChange(Number(e.target.value))}
             />
 

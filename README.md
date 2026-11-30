@@ -2,16 +2,17 @@
 
 Airloom is a restrained, living-room live TV guide and IPTV player for people who bring their own M3U playlists.
 
-See [CHANGELOG.md](./CHANGELOG.md) for the full release history and build record.
+See [CHANGELOG.md](./CHANGELOG.md) for the release history and [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) for Airloom's visual principles, tokens, and component patterns.
 
 ## Features
 
-- **Channel guide**: Sticky left channel rail, horizontal time-based EPG grid, thin muted-amber "now" line, and a preview band showing title, time, and a one-sentence description for the focused program.
-- **Responsive phone mode**: Switches below `768px` to a vertical **Now / Next** list with touch-friendly controls.
+- **Split channel guide & preview inspector**: Sticky left channel rail with active number tiles, horizontal time-based EPG grid with precision ruler ticks, thin muted-amber "now" line, elapsed-up-to-now cell wash, and a 16:9 right preview inspector (folding above the guide on iPad portrait).
+- **Quick channel jump (`/`)**: Compact bottom-docked notch bar that expands in place to search channels by number, name, group, or currently airing program.
+- **Responsive phone mode**: Switches below `768px` to a hairline-divided vertical **Now / Next** list with touch-friendly controls.
 - **Preloaded demo guide**: Six fictional channels with local-time demo schedules, including two channels (**Meridian News** Ch 101 and **Fieldwork** Ch 103) backed by bundled local HLS **Demo Footage**.
 - **Local M3U import & HLS playback**: Drag-and-drop, select, or paste `.m3u` / `.m3u8` playlists directly in the browser (plus a downloadable sample `.m3u`). Channels without guide data show **Schedule unavailable**. Plays browser-compatible HLS via `hls.js` or native Safari HLS with clear error recovery.
 - **Device-local favorites & privacy**: Favorites and imported playlists persist in `localStorage` only; nothing is uploaded apart from direct media requests required for playback.
-- **Keyboard, TV remote & touch navigation**: Arrow keys (`↑↓←→`), `Enter` to watch currently airing programs, `Escape` or TV Back to return to the exact cell and scroll position in the guide, `F` to favorite, `N` to jump to now, plus Samsung Tizen and Android TV remote key mappings.
+- **Keyboard, TV remote & touch navigation**: Arrow keys (`↑↓←→`), `Enter` to watch currently airing programs, `Escape` or TV Back to return to the exact cell and scroll position in the guide, `/` to jump to a channel, `F` to favorite, `N` to jump to now, plus Samsung Tizen and Android TV remote key mappings.
 
 ## Run Locally
 

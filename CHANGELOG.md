@@ -2,6 +2,28 @@
 
 All notable changes and build records for Airloom are documented in this file.
 
+## [0.2.0] - 2026-11-30
+
+### Added
+
+- **Split EPG Workspace & 16:9 Preview Inspector** (`src/components/PreviewBand.tsx`, `src/components/ChannelArtwork.tsx`, `src/styles/app.css`)
+  - Adopted a full-height 2-pane layout on desktop and iPad landscape (guided by `cosmos.so/sevink/airloom-tv`): scrollable EPG on the left, dedicated 16:9 editorial preview inspector on the right with bespoke channel backdrops, `ON AIR` time plate, title over gradient scrim, category kicker, Up Next preview, and Watch / Favorite actions.
+  - Folds horizontally above the EPG on iPad portrait (`768px-959px`) and switches to the hairline vertical **Now / Next** list below `768px`.
+- **Bottom-Docked Quick Channel Jump Notch** (`src/components/ChannelNotch.tsx`)
+  - Added a compact bottom-center notch bar (`Jump to Channel /`) inspired by `designs.here`'s `notch-toolbar` that expands in place to filter channels by number, name, group, or currently airing program without adding search chrome to the top bar.
+- **Design System Documentation** (`docs/DESIGN_SYSTEM.md`)
+  - Codified Airloom's visual principles, color/contrast tokens, tactile dark bevel recipes, EPG geometry, motion/touch rules, and copy standards so the web app and future native TV clients stay cohesive.
+
+### Changed
+
+- **Tactile Dark Surfaces & Hardware Micro-Craft** (`src/styles/tokens.css`, `src/styles/app.css`, `src/components/PlayerOverlay.tsx`, `src/components/ImportPlaylistModal.tsx`)
+  - Applied subtle 1px top specular rims, `0.5px` Retina edges, and tight drop shadows (`--bevel-control`, `--bevel-panel`, `--accent-bevel`) with `150ms` `scale(0.97)` press feedback across all interactive controls.
+  - Added active square channel number tiles + 3px left-edge row rails, broadcast major/minor time-ruler ticks, top pointer pip on the thin "now" line, and elapsed-up-to-now amber washes inside airing cells.
+  - Upgraded the OLED top bar to centered borderless tabs with a razor-thin top amber active pip and compact date + live tabular clock.
+  - Replaced the browser-default player volume range with a custom filled-track slider (`--slider-pct`) and warm ivory thumb.
+  - Replaced boxed alert banners with quiet dot-led `.inline-notice` rows in the preview inspector and playlist import modal.
+  - Added `html { overscroll-behavior: none; }` to prevent iPad Safari shell rubber-banding.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added

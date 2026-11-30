@@ -125,3 +125,12 @@ export function ChevronDownIcon({ size = 17 }: IconProps) {
     </svg>
   );
 }
+
+export function SearchIcon({ size = 15 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M16 16l4.25 4.25" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </svg>
+  );
+}

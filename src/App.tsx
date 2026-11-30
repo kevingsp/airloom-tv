@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChannelNotch } from './components/ChannelNotch';
 import { GuideGrid } from './components/GuideGrid';
 import { HeaderBar } from './components/HeaderBar';
 import { ImportPlaylistModal } from './components/ImportPlaylistModal';
@@ -66,6 +67,7 @@ export function App() {
   const [focusedTarget, setFocusedTarget] = useState<FocusTarget | null>(null);
   const [activePlayerChannelId, setActivePlayerChannelId] = useState<string | null>(null);
   const [isImportOpen, setIsImportOpen] = useState(false);
+  const [isNotchOpen, setIsNotchOpen] = useState(false);
   const [previewNotice, setPreviewNotice] = useState<string | null>(null);
 
   const guideScrollRef = useRef<HTMLDivElement | null>(null);
@@ -277,12 +279,46 @@ export function App() {
     setFilter('all');
   }, []);
 
-  const isGuideActive = !activePlayerChannel && !isImportOpen;
+  const handleJumpToChannel = useCallback(
+    (channel: Channel) => {
+      setPreviewNotice(null);
+      const targetProgram = getProgramAtTime(channel, nowMs);
+      if (!targetProgram) return;
+      setFocusedTarget({
+        channelId: channel.id,
+        programId: targetProgram.id,
+        anchorTimeMs: nowMs,
+      });
+      const scroller = guideScrollRef.current;
+      if (scroller) {
+        const nowX = getTimelineX(nowMs, guideWindow);
+        scroller.scrollTo({
+          left: Math.max(0, nowX - 140),
+          behavior: 'smooth',
+        });
+      }
+    },
+    [guideWindow, nowMs],
+  );
 
-  // Global keyboard & TV D-pad navigation for the guide and import modal.
+  const isGuideActive = !activePlayerChannel && !isImportOpen && !isNotchOpen;
+
+  // Global keyboard & TV D-pad navigation for the guide, notch, and import modal.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (activePlayerChannel) return; // PlayerOverlay owns keys while active
+      if (activePlayerChannel) return;
+
+      const targetEl = event.target as HTMLElement | null;
+      const isTextInput =
+        targetEl?.tagName === 'INPUT' ||
+        targetEl?.tagName === 'TEXTAREA' ||
+        targetEl?.isContentEditable;
+
+      if (!isImportOpen && !isNotchOpen && !isTextInput && event.key === '/') {
+        event.preventDefault();
+        setIsNotchOpen(true);
+        return;
+      }
 
       const action = mapKeyEventToRemoteAction(event);
       if (!action) return;
@@ -295,25 +331,26 @@ export function App() {
         return;
       }
 
-      const targetEl = event.target as HTMLElement | null;
-      const isTextInput =
-        targetEl?.tagName === 'INPUT' ||
-        targetEl?.tagName === 'TEXTAREA' ||
-        targetEl?.isContentEditable;
+      if (isNotchOpen) {
+        if (action === 'back') {
+          event.preventDefault();
+          setIsNotchOpen(false);
+        }
+        return;
+      }
+
       if (isTextInput) return;
 
       const isOnGridCell = Boolean(
         targetEl?.closest('.guide-scroll') || targetEl?.closest('.mobile-guide-list'),
       );
 
-      // Arrow keys always steer the EPG grid cleanly (and pull focus back into the grid if on body/header)
       if (
         action === 'up' ||
         action === 'down' ||
         action === 'left' ||
         action === 'right'
       ) {
-        // Allow left/right between header buttons when user explicitly tabbed into the header
         if (
           (action === 'left' || action === 'right') &&
           targetEl?.closest('.top-bar')
@@ -370,6 +407,7 @@ export function App() {
     handleJumpToNow,
     handleToggleFavorite,
     isImportOpen,
+    isNotchOpen,
     isPhone,
     nowMs,
     visibleChannels,
@@ -395,20 +433,6 @@ export function App() {
       />
 
       <main className="app-main">
-        {!isPhone && (
-          <PreviewBand
-            channel={focusedPair.channel}
-            program={focusedPair.program}
-            nowMs={nowMs}
-            isFavorite={
-              focusedPair.channel ? favoriteIds.has(focusedPair.channel.id) : false
-            }
-            notice={previewNotice}
-            onWatchChannel={openPlayerForChannel}
-            onToggleFavorite={handleToggleFavorite}
-          />
-        )}
-
         {visibleChannels.length === 0 ? (
           <section className="empty-guide-state" aria-label="Empty Channel View">
             <h2 className="empty-guide-title">
@@ -452,20 +476,43 @@ export function App() {
             onToggleFavorite={handleToggleFavorite}
           />
         ) : (
-          <GuideGrid
-            channels={visibleChannels}
-            guideWindow={guideWindow}
-            nowMs={nowMs}
-            focusedTarget={effectiveFocus}
-            favoriteIds={favoriteIds}
-            scrollContainerRef={guideScrollRef}
-            isActiveSurface={isGuideActive}
-            onFocusProgram={handleFocusProgram}
-            onActivateProgram={handleActivateProgram}
-            onToggleFavorite={handleToggleFavorite}
-          />
+          <div className="guide-workspace">
+            <GuideGrid
+              channels={visibleChannels}
+              guideWindow={guideWindow}
+              nowMs={nowMs}
+              focusedTarget={effectiveFocus}
+              favoriteIds={favoriteIds}
+              scrollContainerRef={guideScrollRef}
+              isActiveSurface={isGuideActive}
+              onFocusProgram={handleFocusProgram}
+              onActivateProgram={handleActivateProgram}
+              onToggleFavorite={handleToggleFavorite}
+            />
+            <PreviewBand
+              channel={focusedPair.channel}
+              program={focusedPair.program}
+              nowMs={nowMs}
+              isFavorite={
+                focusedPair.channel ? favoriteIds.has(focusedPair.channel.id) : false
+              }
+              notice={previewNotice}
+              onWatchChannel={openPlayerForChannel}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          </div>
         )}
       </main>
+
+      {!activePlayerChannel && !isImportOpen && visibleChannels.length > 0 && (
+        <ChannelNotch
+          channels={visibleChannels}
+          nowMs={nowMs}
+          isOpen={isNotchOpen}
+          onOpenChange={setIsNotchOpen}
+          onJumpToChannel={handleJumpToChannel}
+        />
+      )}
 
       {activePlayerChannel && (
         <PlayerOverlay

@@ -122,7 +122,7 @@ export function GuideGrid({
               style={{ left: `${nowOffsetPx}px` }}
               aria-hidden="true"
             >
-              <span className="now-header-dot" />
+              <span className="now-header-pip" />
             </div>
           </div>
         </div>
@@ -150,6 +150,15 @@ export function GuideGrid({
                 role="row"
               >
                 <div className="channel-cell" role="rowheader">
+                  <span className="channel-num-badge">{channel.number}</span>
+
+                  <div className="channel-identity">
+                    <span className="channel-name" title={channel.name}>
+                      {channel.name}
+                    </span>
+                    {channelSub && <span className="channel-sub">{channelSub}</span>}
+                  </div>
+
                   <button
                     type="button"
                     className={`channel-fav-btn ${isFav ? 'is-favorited' : ''}`}
@@ -167,16 +176,6 @@ export function GuideGrid({
                   >
                     <StarIcon size={15} filled={isFav} />
                   </button>
-
-                  <div className="channel-identity">
-                    <div className="channel-title-line">
-                      <span className="channel-num">{channel.number}</span>
-                      <span className="channel-name" title={channel.name}>
-                        {channel.name}
-                      </span>
-                    </div>
-                    {channelSub && <span className="channel-sub">{channelSub}</span>}
-                  </div>
                 </div>
 
                 <div
@@ -199,16 +198,10 @@ export function GuideGrid({
                     const airingNow = isProgramAiringNow(program, nowMs);
                     const isEnded = !program.isScheduleUnavailable && program.endMs <= nowMs;
 
-                    const progressRatio =
+                    // Exact elapsed pixel width up to the "now" line (Ref 4 signature detail)
+                    const elapsedPx =
                       airingNow && !program.isScheduleUnavailable
-                        ? Math.max(
-                            0,
-                            Math.min(
-                              1,
-                              (nowMs - program.startMs) /
-                                Math.max(1, program.endMs - program.startMs),
-                            ),
-                          )
+                        ? Math.max(0, Math.min(widthPx, nowOffsetPx - leftPx))
                         : 0;
 
                     return (
@@ -265,20 +258,27 @@ export function GuideGrid({
                             onActivateProgram(channel, program);
                           }}
                         >
-                          <span className="program-cell-title">{program.title}</span>
-                          <span className="program-cell-meta">
-                            {program.isScheduleUnavailable
-                              ? 'Live Stream'
-                              : `${formatTimeShort(program.startMs)} – ${formatTimeShort(program.endMs)}`}
-                          </span>
-                          {airingNow && !program.isScheduleUnavailable && (
-                            <span className="program-progress-track" aria-hidden="true">
-                              <span
-                                className="program-progress-fill"
-                                style={{ width: `${Math.round(progressRatio * 100)}%` }}
-                              />
-                            </span>
+                          {elapsedPx > 0 && (
+                            <span
+                              className="program-elapsed-fill"
+                              style={{ width: `${elapsedPx}px` }}
+                              aria-hidden="true"
+                            />
                           )}
+
+                          <div className="program-cell-content">
+                            <div className="program-cell-top">
+                              <span className="program-cell-title">{program.title}</span>
+                              {channel.isDemoFootage && airingNow && (
+                                <span className="program-cell-badge">Demo</span>
+                              )}
+                            </div>
+                            <span className="program-cell-meta">
+                              {program.isScheduleUnavailable
+                                ? 'Live Stream'
+                                : `${formatTimeShort(program.startMs)} – ${formatTimeShort(program.endMs)}`}
+                            </span>
+                          </div>
                         </button>
                       </div>
                     );

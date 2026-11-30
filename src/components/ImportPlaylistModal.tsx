@@ -233,8 +233,10 @@ export function ImportPlaylistModal({
         </div>
 
         {errorMessage && (
-          <p className="form-error" role="alert">
-            {errorMessage}
+          <p className="inline-notice is-error" role="alert">
+            <span>
+              <strong>Import failed.</strong> {errorMessage}
+            </span>
           </p>
         )}
 

@@ -1,37 +1,61 @@
 /* Airloom Design Tokens
- * Restrained living-room visual language:
- * matte warm charcoal planes, warm ivory typography, muted amber reserved for focus, now, and primary action.
- * Strict 4px spacing scale; all body and secondary text clears 4.5:1 contrast.
+ * Cohesive living-room TV system:
+ * - Matte obsidian-charcoal planes (Cosmos board + SiloServer restraint)
+ * - Warm ivory primary ink + >= 4.5:1 stone secondary scale (NYshift color skill)
+ * - Single muted amber accent reserved for focus, "now", elapsed progress, and Watch CTA
+ * - Tactile dark hardware bevels, 0.5px Retina rings, and 150ms press physics (designs.here)
  */
 
 :root {
-  /* Charcoal surface elevation (dark raises lighter) */
-  --surface-canvas: #111110;
-  --surface-guide: #161614;
-  --surface-airing: #1c1c19;
-  --surface-raised: #22211e;
-  --surface-focus: #292722;
-  --surface-scrim: rgba(10, 10, 9, 0.86);
+  /* Deep obsidian-charcoal surface elevation (dark raises lighter) */
+  --surface-canvas: #0c0c0b;
+  --surface-panel: #131311;
+  --surface-cell: #181816;
+  --surface-cell-airing: #1d1c19;
+  --surface-raised: #22211d;
+  --surface-focus: #272520;
+  --surface-scrim: rgba(8, 8, 7, 0.88);
 
-  /* Warm ivory & stone ink scale (all >= 4.5:1 on --surface-guide) */
+  /* Warm ivory & stone ink scale (all >= 4.5:1 on dark planes) */
   --text-ivory: #f4efe6;
   --text-primary: #eae4d8;
   --text-secondary: #b7b0a3;
   --text-muted: #938c7f;
 
   /* Translucent neutral hairlines & interactive fills */
-  --line-subtle: rgba(244, 239, 230, 0.08);
-  --line-medium: rgba(244, 239, 230, 0.16);
-  --line-control: rgba(244, 239, 230, 0.34);
+  --line-subtle: rgba(244, 239, 230, 0.07);
+  --line-medium: rgba(244, 239, 230, 0.14);
+  --line-edge: rgba(244, 239, 230, 0.2);
+  --line-control: rgba(244, 239, 230, 0.32);
   --fill-hover: rgba(244, 239, 230, 0.06);
   --fill-active: rgba(244, 239, 230, 0.1);
 
-  /* Single restrained accent: muted amber (focus, now line, primary action) */
+  /* Tactile dark-mode hardware shadows (specular 1px top rim + 0.5px edge + tight drop) */
+  --bevel-control:
+    inset 0 1px 0 rgba(244, 239, 230, 0.055),
+    0 0 0 0.5px var(--line-edge),
+    0 1px 2px rgba(0, 0, 0, 0.52);
+  --bevel-panel:
+    inset 0 1px 0 rgba(244, 239, 230, 0.05),
+    0 0 0 0.5px var(--line-edge),
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    0 14px 32px -8px rgba(0, 0, 0, 0.65);
+
+  /* Single restrained accent: muted amber */
   --accent: #c99951;
   --accent-bright: #d9aa61;
-  --accent-ink: #12110e;
-  --accent-tint: rgba(201, 153, 81, 0.14);
-  --accent-line: rgba(201, 153, 81, 0.42);
+  --accent-deep: #9c6f2d;
+  --accent-ink: #11100d;
+  --accent-gradient: linear-gradient(180deg, #d7a85f 0%, #c49248 100%);
+  --accent-gradient-hover: linear-gradient(180deg, #e0b36c 0%, #cf9d52 100%);
+  --accent-bevel:
+    inset 0 1px 0 rgba(255, 246, 228, 0.3),
+    0 0 0 0.5px var(--accent-deep),
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 4px 10px -4px rgba(0, 0, 0, 0.55);
+  --accent-tint: rgba(201, 153, 81, 0.16);
+  --accent-elapsed: rgba(201, 153, 81, 0.24);
+  --accent-line: rgba(201, 153, 81, 0.45);
 
   /* Semantic error only */
   --danger-text: #e39280;
@@ -52,35 +76,39 @@
   --space-8: 32px;
   --space-10: 40px;
 
-  /* Radii (concentric scale) */
+  /* Radii (concentric) */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  /* Optical adjustments */
+  /* Motion & optical tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --play-nudge: 1px;
 
-  /* Living-room geometry */
-  --channel-col-width: 240px;
-  --row-height: 80px;
+  /* Living-room EPG geometry */
+  --channel-col-width: 224px;
+  --inspector-width: 376px;
+  --row-height: 76px;
   --header-height: 64px;
-  --gutter-x: 32px;
+  --gutter-x: 28px;
 
-  /* High-visibility 10-foot focus ring */
+  /* High-visibility 10-foot focus outline */
   --focus-outline: 2px solid var(--accent-bright);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1180px) {
   :root {
-    --channel-col-width: 208px;
+    --channel-col-width: 196px;
+    --inspector-width: 328px;
     --gutter-x: 20px;
   }
 }
 
 @media (min-width: 1600px) {
   :root {
-    --channel-col-width: 272px;
-    --row-height: 88px;
-    --gutter-x: 48px;
+    --channel-col-width: 256px;
+    --inspector-width: 432px;
+    --row-height: 84px;
+    --gutter-x: 40px;
   }
 }

@@ -14,6 +14,14 @@ interface HeaderBarProps {
   onOpenImport: () => void;
 }
 
+function formatDateCompact(ms: number): string {
+  return new Intl.DateTimeFormat(undefined, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }).format(new Date(ms));
+}
+
 export function HeaderBar({
   nowMs,
   filter,
@@ -29,41 +37,41 @@ export function HeaderBar({
     <header className="top-bar" aria-label="Airloom Navigation">
       <div className="top-bar-left">
         <AirloomMark size={28} showWordmark />
-        <span className="top-bar-clock" aria-label="Current Local Time">
-          {formatTimeShort(nowMs)}
-        </span>
       </div>
 
-      <nav className="top-bar-controls" aria-label="Guide Controls">
+      <nav className="top-bar-center" aria-label="Guide Views">
         {importedPlaylist && (
           <>
-            <div className="nav-tabs" role="group" aria-label="Channel Source">
-              <button
-                id="source-imported-btn"
-                type="button"
-                className={`nav-tab ${sourceView === 'imported' ? 'is-active' : ''}`}
-                aria-pressed={sourceView === 'imported'}
-                onClick={() => onSourceChange('imported')}
-                title={importedPlaylist.name}
-              >
-                <span className="nav-label-truncate">{importedPlaylist.name}</span>
-                <span className="nav-tab-count">{importedPlaylist.channels.length}</span>
-              </button>
-              <button
-                id="source-demo-btn"
-                type="button"
-                className={`nav-tab ${sourceView === 'demo' ? 'is-active' : ''}`}
-                aria-pressed={sourceView === 'demo'}
-                onClick={() => onSourceChange('demo')}
-              >
-                Demo
-              </button>
-            </div>
-            <span className="top-bar-sep desktop-only" aria-hidden="true" />
+            <button
+              id="source-imported-btn"
+              type="button"
+              className={`nav-tab ${sourceView === 'imported' && filter === 'all' ? 'is-active' : ''}`}
+              aria-pressed={sourceView === 'imported' && filter === 'all'}
+              onClick={() => {
+                onSourceChange('imported');
+                onFilterChange('all');
+              }}
+              title={importedPlaylist.name}
+            >
+              <span className="nav-label-truncate">{importedPlaylist.name}</span>
+              <span className="nav-tab-count">{importedPlaylist.channels.length}</span>
+            </button>
+            <button
+              id="source-demo-btn"
+              type="button"
+              className={`nav-tab ${sourceView === 'demo' && filter === 'all' ? 'is-active' : ''}`}
+              aria-pressed={sourceView === 'demo' && filter === 'all'}
+              onClick={() => {
+                onSourceChange('demo');
+                onFilterChange('all');
+              }}
+            >
+              Demo
+            </button>
           </>
         )}
 
-        <div className="nav-tabs" role="group" aria-label="Channel Filter">
+        {!importedPlaylist && (
           <button
             id="filter-all-btn"
             type="button"
@@ -71,21 +79,27 @@ export function HeaderBar({
             aria-pressed={filter === 'all'}
             onClick={() => onFilterChange('all')}
           >
-            All
+            All Channels
           </button>
-          <button
-            id="filter-favorites-btn"
-            type="button"
-            className={`nav-tab ${filter === 'favorites' ? 'is-active' : ''}`}
-            aria-pressed={filter === 'favorites'}
-            onClick={() => onFilterChange('favorites')}
-          >
-            <span>Favorites</span>
-            {favoriteCount > 0 && <span className="nav-tab-count">{favoriteCount}</span>}
-          </button>
-        </div>
+        )}
 
-        <span className="top-bar-sep desktop-only" aria-hidden="true" />
+        <button
+          id="filter-favorites-btn"
+          type="button"
+          className={`nav-tab ${filter === 'favorites' ? 'is-active' : ''}`}
+          aria-pressed={filter === 'favorites'}
+          onClick={() => onFilterChange('favorites')}
+        >
+          <span>Favorites</span>
+          {favoriteCount > 0 && <span className="nav-tab-count">{favoriteCount}</span>}
+        </button>
+      </nav>
+
+      <div className="top-bar-right">
+        <div className="top-bar-datetime desktop-only" aria-label="Current Local Date and Time">
+          <span className="top-bar-date">{formatDateCompact(nowMs)}</span>
+          <span className="top-bar-clock">{formatTimeShort(nowMs)}</span>
+        </div>
 
         <button
           id="jump-now-btn"
@@ -105,7 +119,7 @@ export function HeaderBar({
         >
           {importedPlaylist ? 'Playlist' : 'Import'}
         </button>
-      </nav>
+      </div>
     </header>
   );
 }

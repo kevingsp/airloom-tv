@@ -1,5 +1,11 @@
-import { formatProgramTimeMeta, isProgramAiringNow } from '../core/guideNavigation';
+import {
+  formatProgramTimeMeta,
+  formatTimeShort,
+  getNowAndNext,
+  isProgramAiringNow,
+} from '../core/guideNavigation';
 import type { Channel, Program } from '../core/types';
+import { ChannelArtwork } from './ChannelArtwork';
 import { PlayIcon, StarIcon } from './Icons';
 
 interface PreviewBandProps {
@@ -23,91 +29,101 @@ export function PreviewBand({
 }: PreviewBandProps) {
   if (!channel || !program) {
     return (
-      <section className="preview-band" aria-label="Program Preview">
-        <div className="preview-content">
+      <aside className="preview-inspector" aria-label="Program Preview">
+        <div className="preview-body">
           <h2 className="preview-title">No Channels in View</h2>
           <p className="preview-description">
-            Switch to All channels or import a local M3U playlist to browse live streams.
+            Switch to All Channels or import a local M3U playlist to browse live streams.
           </p>
         </div>
-      </section>
+      </aside>
     );
   }
 
   const airingNow = isProgramAiringNow(program, nowMs);
   const timeMeta = formatProgramTimeMeta(program, nowMs);
-  const sourceTag = channel.isDemoFootage
-    ? 'Demo Footage'
-    : program.isDemoSchedule
-      ? 'Demo Schedule'
-      : channel.group || null;
+  const { next: nextProgram } = getNowAndNext(channel, nowMs);
+
+  const kickerParts = [
+    program.category,
+    channel.isDemoFootage
+      ? 'Demo Footage'
+      : program.isDemoSchedule
+        ? 'Demo Schedule'
+        : channel.group,
+  ].filter(Boolean);
+
+  const plateLabel = airingNow
+    ? program.isScheduleUnavailable
+      ? 'On Air'
+      : `On Air · ${Math.max(1, Math.ceil((program.endMs - nowMs) / 60_000))}m left`
+    : program.startMs > nowMs
+      ? formatTimeShort(program.startMs)
+      : 'Ended';
 
   return (
-    <section className="preview-band" aria-label="Program Preview">
-      <div className="preview-content">
-        <p className="preview-meta-line">
-          <span>
-            {channel.number} · {channel.name}
-          </span>
-          <span className="preview-meta-dot" aria-hidden="true">·</span>
-          {airingNow ? (
-            <span className="live-status">
-              <span className="live-dot" aria-hidden="true" />
-              On Now
-            </span>
-          ) : program.startMs > nowMs ? (
-            <span>Up Next</span>
-          ) : (
-            <span>Earlier</span>
-          )}
-          {sourceTag && (
-            <>
-              <span className="preview-meta-dot" aria-hidden="true">·</span>
-              <span>{sourceTag}</span>
-            </>
-          )}
-        </p>
+    <aside className="preview-inspector" aria-label="Program Preview">
+      <div className="preview-stage">
+        <ChannelArtwork channelId={channel.id} />
+        <div className="preview-stage-scrim" aria-hidden="true" />
+        <span className={`preview-stage-plate ${airingNow ? 'is-on-air' : ''}`}>
+          {plateLabel}
+        </span>
+        <div className="preview-stage-title-wrap">
+          <h2 className="preview-title">{program.title}</h2>
+        </div>
+      </div>
 
-        <h2 className="preview-title">{program.title}</h2>
+      <div className="preview-body">
+        {kickerParts.length > 0 && (
+          <p className="preview-kicker">{kickerParts.join(' · ')}</p>
+        )}
 
-        <p className="preview-time">
-          {timeMeta}
-          {program.category ? ` · ${program.category}` : ''}
-        </p>
+        <p className="preview-time">{timeMeta}</p>
 
         <p className="preview-description">{program.description}</p>
 
         {notice && (
-          <p className="preview-notice" role="status" aria-live="polite">
-            {notice}
+          <p className="inline-notice" role="status" aria-live="polite">
+            <span>
+              <strong>Not airing yet.</strong> {notice}
+            </span>
           </p>
         )}
-      </div>
 
-      <div className="preview-actions">
-        <button
-          id="preview-watch-btn"
-          type="button"
-          className={`primary-btn ${!airingNow ? 'is-secondary' : ''}`}
-          onClick={() => onWatchChannel(channel)}
-        >
-          <span className="play-glyph">
-            <PlayIcon size={15} />
-          </span>
-          <span>{airingNow ? 'Watch' : 'Watch Live'}</span>
-        </button>
+        <p className="preview-channel-meta">
+          {channel.number} {channel.name}
+          {nextProgram && !program.isScheduleUnavailable
+            ? ` · Up Next: ${nextProgram.title} at ${formatTimeShort(nextProgram.startMs)}`
+            : ''}
+        </p>
 
-        <button
-          id="preview-favorite-btn"
-          type="button"
-          className={`ghost-btn ${isFavorite ? 'is-favorited' : ''}`}
-          aria-pressed={isFavorite}
-          onClick={() => onToggleFavorite(channel.id)}
-        >
-          <StarIcon size={15} filled={isFavorite} />
-          <span>{isFavorite ? 'Favorited' : 'Favorite'}</span>
-        </button>
+        <div className="preview-actions">
+          <button
+            id="preview-watch-btn"
+            type="button"
+            className={`primary-btn ${!airingNow ? 'is-secondary' : ''}`}
+            onClick={() => onWatchChannel(channel)}
+          >
+            <span className="play-glyph">
+              <PlayIcon size={15} />
+            </span>
+            <span>{airingNow ? 'Watch' : 'Watch Live'}</span>
+          </button>
+
+          <button
+            id="preview-favorite-btn"
+            type="button"
+            className={`ghost-btn ${isFavorite ? 'is-favorited' : ''}`}
+            aria-label={isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}
+            aria-pressed={isFavorite}
+            onClick={() => onToggleFavorite(channel.id)}
+          >
+            <StarIcon size={16} filled={isFavorite} />
+            <span>{isFavorite ? 'Saved' : 'Favorite'}</span>
+          </button>
+        </div>
       </div>
-    </section>
+    </aside>
   );
 }
