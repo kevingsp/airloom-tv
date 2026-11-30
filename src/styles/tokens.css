@@ -86,7 +86,7 @@
   --play-nudge: 1px;
 
   /* Living-room EPG geometry */
-  --channel-col-width: 224px;
+  --channel-col-width: 264px;
   --inspector-width: 376px;
   --row-height: 76px;
   --header-height: 64px;
@@ -98,7 +98,7 @@
 
 @media (max-width: 1180px) {
   :root {
-    --channel-col-width: 196px;
+    --channel-col-width: 236px;
     --inspector-width: 328px;
     --gutter-x: 20px;
   }
